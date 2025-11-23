@@ -18,14 +18,14 @@ import java.io.PrintWriter;
  *
  * @author breno
  */
-@WebServlet(name = "ProdutorServlet", urlPatterns = { "/ProdutorServlet" })
+@WebServlet(name = "ProdutorServlet", urlPatterns = {"/ProdutorServlet"})
 public class ProdutorServlet extends HttpServlet {
 
     // Injeção do contexto JMS (Simplifica a criação de conexões e sessões)
     @Inject
     private JMSContext context;
 
-    // Lookup do tópico que criamos no WildFly
+    // Lookup do tópico que criamos no WildFly JNDI
     @Resource(lookup = "java:/topic/ExemploTopic")
     private Topic topic;
 
