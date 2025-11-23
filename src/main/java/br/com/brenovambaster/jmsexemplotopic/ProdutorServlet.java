@@ -18,7 +18,7 @@ import java.io.PrintWriter;
  *
  * @author breno
  */
-@WebServlet(name = "ProdutorServlet", urlPatterns = {"/ProdutorServlet"})
+@WebServlet(name = "ProdutorServlet", urlPatterns = { "/ProdutorServlet" })
 public class ProdutorServlet extends HttpServlet {
 
     // Injeção do contexto JMS (Simplifica a criação de conexões e sessões)
@@ -39,7 +39,8 @@ public class ProdutorServlet extends HttpServlet {
         // Define valores padrão se não fornecidos
         String tipo = (tipoParam != null && !tipoParam.isEmpty()) ? tipoParam : "normal";
         int prioridade = (prioridadeParam != null && !prioridadeParam.isEmpty())
-                ? Integer.parseInt(prioridadeParam) : 2;
+                ? Integer.parseInt(prioridadeParam)
+                : 2;
 
         String mensagem = "Notícia " + tipo + ": O sistema está funcionando! Hora: " + System.currentTimeMillis();
 
@@ -63,10 +64,14 @@ public class ProdutorServlet extends HttpServlet {
                 out.println("<hr>");
                 out.println("<h3>Enviar outras mensagens:</h3>");
                 out.println("<ul>");
-                out.println("<li><a href='ProdutorServlet?tipo=urgente&prioridade=1'>Mensagem Urgente (Prioridade 1)</a></li>");
-                out.println("<li><a href='ProdutorServlet?tipo=normal&prioridade=2'>Mensagem Normal (Prioridade 2)</a></li>");
-                out.println("<li><a href='ProdutorServlet?tipo=critica&prioridade=1'>Mensagem Crítica (Prioridade 1)</a></li>");
-                out.println("<li><a href='ProdutorServlet?tipo=informativa&prioridade=3'>Mensagem Informativa (Prioridade 3)</a></li>");
+                out.println(
+                        "<li><a href='ProdutorServlet?tipo=urgente&prioridade=1'>Mensagem Urgente (Prioridade 1)</a></li>");
+                out.println(
+                        "<li><a href='ProdutorServlet?tipo=normal&prioridade=2'>Mensagem Normal (Prioridade 2)</a></li>");
+                out.println(
+                        "<li><a href='ProdutorServlet?tipo=critica&prioridade=1'>Mensagem Crítica (Prioridade 1)</a></li>");
+                out.println(
+                        "<li><a href='ProdutorServlet?tipo=informativa&prioridade=3'>Mensagem Informativa (Prioridade 3)</a></li>");
                 out.println("</ul>");
             }
         } catch (JMSException e) {
